@@ -5,30 +5,6 @@
     <div class="metrics-grid">
       <mat-card class="metric-card">
         <div class="metric-content">
-          <div class="metric-icon" style="background: #667eea20; color: #667eea;">
-            <mat-icon>people</mat-icon>
-          </div>
-          <div class="metric-info">
-            <h3>Total Users</h3>
-            <p class="metric-value">{{ metrics()!.totalUsers }}</p>
-          </div>
-        </div>
-      </mat-card>
-
-      <mat-card class="metric-card">
-        <div class="metric-content">
-          <div class="metric-icon" style="background: #10b98120; color: #10b981;">
-            <mat-icon>person_check</mat-icon>
-          </div>
-          <div class="metric-info">
-            <h3>Active Users</h3>
-            <p class="metric-value">{{ metrics()!.activeUsers }}</p>
-          </div>
-        </div>
-      </mat-card>
-
-      <mat-card class="metric-card">
-        <div class="metric-content">
           <div class="metric-icon" style="background: #f59e0b20; color: #f59e0b;">
             <mat-icon>attach_money</mat-icon>
           </div>
@@ -73,22 +49,6 @@
           [yAxisLabel]="revenueChartOptions.yAxisLabel"
         >
         </ngx-charts-bar-vertical>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="chart-card">
-      <mat-card-header>
-        <mat-card-title>User Role Distribution</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <ngx-charts-pie-chart
-          [view]="[700, 300]"
-          [scheme]="pieChartOptions.colorScheme"
-          [results]="roleDistribution"
-          [labels]="pieChartOptions.showLabels"
-          [doughnut]="pieChartOptions.isDoughnut"
-        >
-        </ngx-charts-pie-chart>
       </mat-card-content>
     </mat-card>
   </div>

@@ -16,7 +16,6 @@ import { ApiService, DashboardMetrics } from '../../core/services/api.service';
 export class DashboardComponent implements OnInit {
   metrics = signal<DashboardMetrics | null>(null);
   revenueData: any[] = [];
-  roleDistribution: any[] = [];
 
   // Chart options
   revenueChartOptions = {
@@ -31,11 +30,6 @@ export class DashboardComponent implements OnInit {
     colorScheme: 'vivid' as any
   };
 
-  pieChartOptions = {
-    showLabels: true,
-    isDoughnut: false,
-    colorScheme: 'vivid' as any
-  };
 
   constructor(private apiService: ApiService) {}
 
@@ -55,12 +49,6 @@ export class DashboardComponent implements OnInit {
     this.apiService.getRevenueData().subscribe({
       next: (data) => {
         this.revenueData = data;
-      }
-    });
-
-    this.apiService.getUserRoleDistribution().subscribe({
-      next: (data) => {
-        this.roleDistribution = data;
       }
     });
   }

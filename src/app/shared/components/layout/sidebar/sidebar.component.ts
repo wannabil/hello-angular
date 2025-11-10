@@ -21,7 +21,6 @@ interface MenuItem {
 export class SidebarComponent {
   menuItems: MenuItem[] = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
-    { label: 'Users', icon: 'people', route: '/users' },
     { label: 'Reports', icon: 'assessment', route: '/reports' },
     { label: 'Settings', icon: 'settings', route: '/settings' }
   ];
