@@ -1,0 +1,112 @@
+<div class="settings">
+  <h1 class="page-title">Settings</h1>
+
+  <mat-card>
+    <mat-tab-group>
+      <mat-tab label="General">
+        <div class="tab-content">
+          <form [formGroup]="generalForm" (ngSubmit)="saveGeneralSettings()">
+            <div class="form-section">
+              <h3>Theme</h3>
+              <div class="theme-toggle">
+                <span>Dark Mode</span>
+                <mat-slide-toggle
+                  [checked]="themeService.isDark()"
+                  (change)="onThemeToggle()"
+                ></mat-slide-toggle>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Preferences</h3>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Language</mat-label>
+                <mat-select formControlName="language">
+                  <mat-option value="en">English</mat-option>
+                  <mat-option value="es">Spanish</mat-option>
+                  <mat-option value="fr">French</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Timezone</mat-label>
+                <mat-select formControlName="timezone">
+                  <mat-option value="UTC">UTC</mat-option>
+                  <mat-option value="EST">EST</mat-option>
+                  <mat-option value="PST">PST</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Date Format</mat-label>
+                <mat-select formControlName="dateFormat">
+                  <mat-option value="MM/DD/YYYY">MM/DD/YYYY</mat-option>
+                  <mat-option value="DD/MM/YYYY">DD/MM/YYYY</mat-option>
+                  <mat-option value="YYYY-MM-DD">YYYY-MM-DD</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-actions">
+              <button mat-raised-button color="primary" type="submit">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Notifications">
+        <div class="tab-content">
+          <form [formGroup]="notificationsForm" (ngSubmit)="saveNotificationSettings()">
+            <div class="form-section">
+              <h3>Notification Preferences</h3>
+              
+              <div class="toggle-item">
+                <div>
+                  <strong>Email Notifications</strong>
+                  <p>Receive notifications via email</p>
+                </div>
+                <mat-slide-toggle formControlName="emailNotifications"></mat-slide-toggle>
+              </div>
+
+              <div class="toggle-item">
+                <div>
+                  <strong>Push Notifications</strong>
+                  <p>Receive browser push notifications</p>
+                </div>
+                <mat-slide-toggle formControlName="pushNotifications"></mat-slide-toggle>
+              </div>
+
+              <div class="toggle-item">
+                <div>
+                  <strong>Weekly Report</strong>
+                  <p>Receive weekly summary reports</p>
+                </div>
+                <mat-slide-toggle formControlName="weeklyReport"></mat-slide-toggle>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button mat-raised-button color="primary" type="submit">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Account">
+        <div class="tab-content">
+          <div class="form-section">
+            <h3>Account Information</h3>
+            <div class="account-info">
+              <p><strong>Name:</strong> {{ authService.currentUser()?.name }}</p>
+              <p><strong>Email:</strong> {{ authService.currentUser()?.email }}</p>
+              <p><strong>Role:</strong> {{ authService.currentUser()?.role }}</p>
+              <p><strong>Status:</strong> {{ authService.currentUser()?.status }}</p>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>
+
+

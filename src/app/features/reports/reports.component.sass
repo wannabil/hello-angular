@@ -1,0 +1,46 @@
+.reports
+  .header-actions
+    display: flex
+    justify-content: space-between
+    align-items: center
+    margin-bottom: 1.5rem
+
+    .page-title
+      font-size: 2rem
+      font-weight: 600
+      margin: 0
+      color: #333
+
+  .filters
+    display: flex
+    gap: 1rem
+    margin-bottom: 1.5rem
+
+    .filter-field, .search-field
+      width: 200px
+
+  .reports-table
+    width: 100%
+
+    .status-badge
+      padding: 0.25rem 0.75rem
+      border-radius: 12px
+      font-size: 0.75rem
+      font-weight: 500
+      text-transform: capitalize
+
+      &.status-pending
+        background: #f59e0b20
+        color: #f59e0b
+      &.status-approved
+        background: #10b98120
+        color: #10b981
+      &.status-rejected
+        background: #ef444420
+        color: #ef4444
+
+.dark-theme
+  .reports .header-actions .page-title
+    color: #fff
+
+

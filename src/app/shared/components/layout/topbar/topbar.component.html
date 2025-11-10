@@ -1,0 +1,37 @@
+<mat-toolbar class="topbar">
+  <div class="topbar-content">
+    <div class="topbar-left">
+      <span class="page-title">Admin Dashboard</span>
+    </div>
+    
+    <div class="topbar-right">
+      <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="'Toggle theme'">
+        <mat-icon>{{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+      
+      <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ authService.currentUser()?.name || 'User' }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item disabled>
+          <mat-icon>email</mat-icon>
+          <span>{{ authService.currentUser()?.email }}</span>
+        </button>
+        <button mat-menu-item disabled>
+          <mat-icon>badge</mat-icon>
+          <span>{{ authService.currentUser()?.role }}</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
+
+

@@ -1,0 +1,226 @@
+<div class="landing-container">
+  <!-- Hero Section -->
+  <header class="hero-section" @fadeIn>
+    <h1>{{ title }}</h1>
+    <p class="subtitle">Explore the power of Angular through interactive examples</p>
+  </header>
+
+  <!-- Feature 1: Components -->
+  <section class="feature-section" @fadeIn>
+    <h2>1. Components</h2>
+    <p>This entire page is built using Angular Components - reusable, self-contained units of UI.</p>
+    <div class="demo-box">
+      <p><strong>Component Selector:</strong> &lt;app-landing&gt;</p>
+      <p><strong>Standalone:</strong> Yes (Angular 17+ standalone components)</p>
+    </div>
+  </section>
+
+  <!-- Feature 3: Data Binding -->
+  <section class="feature-section" @fadeIn>
+    <h2>2. Data Binding</h2>
+    <div class="demo-grid">
+      <div class="demo-box">
+        <h3>Interpolation</h3>
+        <p>Hello, {{ userName }}!</p>
+        <input type="text" [(ngModel)]="userName" placeholder="Change name" class="input-field">
+      </div>
+      
+      <div class="demo-box">
+        <h3>Property Binding</h3>
+        <button [disabled]="count() === 0" class="btn">Button (disabled when count is 0)</button>
+      </div>
+      
+      <div class="demo-box">
+        <h3>Event Binding</h3>
+        <button (click)="incrementCount()" class="btn btn-primary">Increment</button>
+        <button (click)="decrementCount()" class="btn btn-secondary">Decrement</button>
+        <p class="count-display">{{ countMessage() }}</p>
+      </div>
+      
+      <div class="demo-box">
+        <h3>Two-Way Binding</h3>
+        <input type="text" [(ngModel)]="userName" placeholder="Type here" class="input-field">
+        <p>Value: {{ userName }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 2: Directives -->
+  <section class="feature-section" @fadeIn>
+    <h2>3. Directives</h2>
+    <div class="demo-grid">
+      <div class="demo-box">
+        <h3>*ngIf</h3>
+        <button (click)="toggleVisibility()" class="btn btn-primary">
+          {{ isVisible ? 'Hide' : 'Show' }} Content
+        </button>
+        <div *ngIf="isVisible" class="content-box" @fadeIn>
+          <p>This content is conditionally displayed using *ngIf</p>
+        </div>
+      </div>
+      
+      <div class="demo-box">
+        <h3>*ngFor</h3>
+        <ul class="feature-list">
+          <li *ngFor="let feature of filteredFeatures(); trackBy: trackByFeatureId" 
+              @slideIn>
+            <strong>{{ feature.name }}</strong>: {{ feature.description }}
+          </li>
+        </ul>
+      </div>
+      
+      <div class="demo-box">
+        <h3>*ngSwitch</h3>
+        <div [ngSwitch]="getFeatureType(selectedFeature?.id || 0)">
+          <p *ngSwitchCase="'core'" class="badge badge-core">Core Feature</p>
+          <p *ngSwitchCase="'advanced'" class="badge badge-advanced">Advanced Feature</p>
+          <p *ngSwitchDefault class="badge badge-expert">Expert Feature</p>
+        </div>
+        <select [(ngModel)]="selectedFeature" (ngModelChange)="selectFeature($event)" class="input-field">
+          <option [ngValue]="null">Select a feature</option>
+          <option *ngFor="let f of features" [ngValue]="f">{{ f.name }}</option>
+        </select>
+        <p *ngIf="selectedFeature" class="hint">Selected: {{ selectedFeature.name }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 4: Services & Dependency Injection -->
+  <section class="feature-section" @fadeIn>
+    <h2>4. Services & Dependency Injection</h2>
+    <p>Services are injected via constructor and provide shared functionality across components.</p>
+    <div class="demo-box">
+      <button (click)="fetchData()" class="btn btn-primary">Fetch Data via Service</button>
+      <p class="hint">Check console for service call results</p>
+    </div>
+  </section>
+
+  <!-- Feature 5: Routing -->
+  <section class="feature-section" @fadeIn>
+    <h2>5. Routing</h2>
+    <p>Angular Router enables client-side navigation without full page reloads.</p>
+    <div class="demo-box">
+      <p><strong>Current Route:</strong> / (Landing Page)</p>
+      <p class="hint">Routing is configured in app.routes.ts</p>
+    </div>
+  </section>
+
+  <!-- Feature 6: Forms -->
+  <section class="feature-section" @fadeIn>
+    <h2>6. Reactive Forms</h2>
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="form-demo">
+      <div class="form-group">
+        <label>Name:</label>
+        <input type="text" formControlName="name" class="input-field">
+        <div *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched" class="error">
+          Name is required (min 3 characters)
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" formControlName="email" class="input-field">
+        <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="error">
+          Valid email is required
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Age:</label>
+        <input type="number" formControlName="age" class="input-field">
+        <div *ngIf="userForm.get('age')?.invalid && userForm.get('age')?.touched" class="error">
+          Age must be 18 or older
+        </div>
+      </div>
+      
+      <button type="submit" [disabled]="userForm.invalid" class="btn btn-primary">
+        Submit Form
+      </button>
+      <p class="hint">Form valid: {{ userForm.valid }}</p>
+    </form>
+  </section>
+
+  <!-- Feature 7: HTTP Client -->
+  <section class="feature-section" @fadeIn>
+    <h2>7. HTTP Client</h2>
+    <p>Make API calls using Angular's HttpClient service.</p>
+    <div class="demo-box">
+      <button (click)="fetchData()" class="btn btn-primary">Make HTTP Request</button>
+      <p class="hint">Uses HttpClient to fetch data from a service</p>
+    </div>
+  </section>
+
+  <!-- Feature 8: Pipes -->
+  <section class="feature-section" @fadeIn>
+    <h2>8. Pipes</h2>
+    <div class="demo-grid">
+      <div class="demo-box">
+        <h3>Date Pipe</h3>
+        <p>{{ currentDate | date:'full' }}</p>
+        <p>{{ currentDate | date:'short' }}</p>
+      </div>
+      
+      <div class="demo-box">
+        <h3>Currency Pipe</h3>
+        <p>{{ price | currency:'USD':'symbol':'1.2-2' }}</p>
+        <p>{{ price | currency:'EUR':'symbol':'1.2-2' }}</p>
+      </div>
+      
+      <div class="demo-box">
+        <h3>Uppercase/Lowercase</h3>
+        <p>Original: {{ message }}</p>
+        <p>Uppercase: {{ message | uppercase }}</p>
+        <p>Lowercase: {{ message | lowercase }}</p>
+      </div>
+      
+      <div class="demo-box">
+        <h3>Custom Pipe (Slice)</h3>
+        <p>First 5 features: {{ features | slice:0:5 | json }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 9: Animations -->
+  <section class="feature-section" @fadeIn>
+    <h2>9. Animations</h2>
+    <p>This page uses Angular Animations for smooth transitions. Notice the fade-in effects as you scroll!</p>
+    <div class="demo-box">
+      <button (click)="toggleVisibility()" class="btn btn-primary">Toggle Animation</button>
+      <div *ngIf="isVisible" @fadeIn class="animated-box">
+        <p>This box animates in and out!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 10: Signals -->
+  <section class="feature-section" @fadeIn>
+    <h2>10. Signals (Modern Reactive State)</h2>
+    <p>Signals provide fine-grained reactivity and better performance.</p>
+    <div class="demo-box">
+      <h3>Signal-based Counter</h3>
+      <p class="count-display">{{ countMessage() }}</p>
+      <button (click)="incrementCount()" class="btn btn-primary">Increment Signal</button>
+      <button (click)="decrementCount()" class="btn btn-secondary">Decrement Signal</button>
+      
+      <h3>Computed Signal</h3>
+      <p>Filtered features count: {{ filteredFeatures().length }}</p>
+      
+      <h3>Signal-based Filtering</h3>
+      <div class="filter-buttons">
+        <button 
+          *ngFor="let cat of categories" 
+          (click)="filterByCategory(cat)"
+          [class.active]="selectedCategory() === cat"
+          class="btn btn-filter">
+          {{ cat | titlecase }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" @fadeIn>
+    <p>Built with Angular {{ '20.3.0' }} - Showcasing Modern Web Development</p>
+  </footer>
+</div>
+
